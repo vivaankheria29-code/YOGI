@@ -327,11 +327,11 @@ try{const p=JSON.parse(localStorage.getItem('gigga.preferences')||'{}');const ui
       </div>
       <div class="setting skill-library-setting"><div>
         <h3>Development skill library</h3>
-        <p id="skillLibraryStatus" role="status">5,750 skills: 508 GitHub skills and 5,242 custom YOGI recipes. New video and 3D recipes load on demand.</p>
+        <p id="skillLibraryStatus" role="status">6,000 skills: 508 GitHub skills and 5,492 custom YOGI recipes, including 250 Blender workflows. Video, 3D and Blender recipes load on demand.</p>
         <p class="field-note">Includes pinned GitHub snapshots and custom YOGI recipes; the new video and 3D recipes are stored separately and read on demand. YOGI automatically matches each development request and loads relevant skills. You do not need to name or request them. Startup does not run skill scripts or install their external dependencies.</p>
         <form id="skillSearch" class="skill-search" role="search" aria-label="Development skills">
-          <label for="skillQuery">Find a skill</label><input id="skillQuery" type="search" maxlength="200" placeholder="React, PostgreSQL, testing…">
-          <label for="skillCategory">Category</label><select id="skillCategory"><option value="">All skills</option><option value="frontend">Frontend</option><option value="backend">Backend/development</option><option value="animation">Animation</option><option value="video-animation">Video animation</option><option value="web-3d">3D websites</option></select>
+          <label for="skillQuery">Find a skill</label><input id="skillQuery" type="search" maxlength="200" placeholder="Blender, React, PostgreSQL, testing…">
+          <label for="skillCategory">Category</label><select id="skillCategory"><option value="">All skills</option><option value="frontend">Frontend</option><option value="backend">Backend/development</option><option value="animation">Animation</option><option value="video-animation">Video animation</option><option value="web-3d">3D websites</option><option value="blender">Blender</option></select>
           <button type="submit">Search skills</button>
         </form>
         <p id="skillResultCount" class="field-note" role="status"></p><div id="skillResults" class="skill-results"></div><button id="moreSkills" type="button" hidden>Show more skills</button>

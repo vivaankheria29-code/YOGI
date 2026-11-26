@@ -15,7 +15,9 @@
     "test:wifi:browser": "node tools/test-wifi-browser.mjs",
     "test:network-faces": "node tools/test-network-face-layout.mjs",
     "test:guest-appearance": "node tools/test-guest-appearance.mjs",
-    "test:character": "node tools/test-character.mjs"
+    "test:character": "node tools/test-character.mjs",
+    "test:blender": "node --test tools/test-blender-skills.mjs tools/test-blender-integration.mjs",
+    "skills:blender": "node tools/build-blender-skills.mjs skills-pack.json.gz"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.73.0",

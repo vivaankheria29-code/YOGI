@@ -1,6 +1,6 @@
 # YOGI skill catalogue
 
-5,750 entries: 508 GitHub skills and 5,242 original YOGI recipes. See ANIMATION-5000.md for generation method and on-demand storage. Source metadata, pinned upstream commits, licenses and content hashes are in skill-catalog.json.
+6,000 entries: 508 GitHub skills and 5,492 original YOGI recipes, including 250 Blender workflows. See BLENDER-SKILLS.md for the Blender index. See ANIMATION-5000.md for generation method and on-demand storage. Source metadata, pinned upstream commits, licenses and content hashes are in skill-catalog.json.
 
 - `angular-architect` — Generates Angular 17+ standalone components, configures advanced routing with lazy loading and guards, implements NgRx state management, applies RxJS patterns, and optimizes bundle performance. Use when building Angular 17+ applications with standalone components or signals, setting up NgRx stores, establishing RxJS reactive patterns, performance tuning, or writing Angular tests for enterprise apps.
 - `javascript-pro` — Writes, debugs, and refactors JavaScript code using modern ES2023+ features, async/await patterns, ESM module systems, and Node.js APIs. Use when building vanilla JavaScript applications, implementing Promise-based async flows, optimising browser or Node.js performance, working with Web Workers or Fetch API, or reviewing .js/.mjs/.cjs files for correctness and best practices.

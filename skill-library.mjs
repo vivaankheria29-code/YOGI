@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,existsSync,mkdirSync,lstatSync,renameSync,rmSync,realpathSync,statSync} from 'node:fs';
 import {createHash,randomUUID} from 'node:crypto';
-import {gunzipSync} from 'node:zlib';
+import {loadSkillPacks} from './skill-pack-download.mjs';
 import path from 'node:path';
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 function relative(value){
@@ -45,10 +45,8 @@ export function installBundledSkills(root,{log=()=>{}}={}){
   const workspace=secureDirectory(root,['workspace']);
   let decoded;const payload=()=>{
     if(decoded)return decoded;
-    const packed=readFileSync(path.join(root,'skills-pack.json.gz'));
-    if(digest(packed)!==catalog.packSha256)throw new Error('Skill pack integrity check failed.');
-    const data=JSON.parse(gunzipSync(packed,{maxOutputLength:64*1024**2}));
-    if(data.format!==1||data.skills?.length!==catalog.count)throw new Error('Invalid skill pack.');
+    const data={skills:loadSkillPacks(root,catalog)};
+    if(data.skills.length!==catalog.count)throw new Error('Invalid skill pack.');
     decoded=new Map();
     for(const item of data.skills){if(decoded.has(item.name))throw new Error('Duplicate packed skill.');decoded.set(item.name,item);}
     // Check every payload before any skill files are installed.
@@ -92,7 +90,7 @@ export function searchSkills(root,{query='',category='',offset=0,limit=20}={}){
   offset=Math.max(0,Math.trunc(Number(offset))||0);limit=Math.max(1,Math.min(20,Math.trunc(Number(limit))||20));
   return {total:found.length,offset,skills:found.slice(offset,offset+limit).map(({skill:s})=>({name:s.name,description:s.description,category:s.category,sourceUrl:s.sourceUrl,license:s.license,provenance:s.provenance||'github',sourceLabel:s.provenance==='yogi-authored'?'API reference':'GitHub source',path:(s.storage==='on-demand'?'.yogi':'.agents')+'/skills/'+s.name+'/SKILL.md'}))};
 }
-export const developmentSkillTool={type:'function',name:'yogi_development_skills',description:'Find and read YOGI’s installed frontend, backend, video animation, and 3D website skill library. Search by task or framework, then read one relevant skill and its supporting text files. Does not execute any code.',inputSchema:{type:'object',properties:{query:{type:'string'},name:{type:'string',description:'Exact skill name returned by search.'},file:{type:'string',description:'Relative file inside that skill. Defaults to SKILL.md.'}},additionalProperties:false}};
+export const developmentSkillTool={type:'function',name:'yogi_development_skills',description:'Find and read YOGI’s installed frontend, backend, animation, 3D website, and Blender skill library. Search by task or framework, then read one relevant skill and its supporting text files. Does not execute any code.',inputSchema:{type:'object',properties:{query:{type:'string'},name:{type:'string',description:'Exact skill name returned by search.'},file:{type:'string',description:'Relative file inside that skill. Defaults to SKILL.md.'}},additionalProperties:false}};
 export function useDevelopmentSkill(root,args={}){
   if(!args.name)return searchSkills(root,{query:args.query||'',limit:8});
   const catalog=loadSkillCatalog(root),skill=catalog.skills.find(s=>s.name===args.name);if(!skill)throw new Error('Skill is not in the bundled catalog.');

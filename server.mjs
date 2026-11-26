@@ -129,7 +129,7 @@ async function handleRequest(req,res) {
     }catch{return json(res,404,{error:'Artifact not found.'});}
   }
   if(req.method==='POST' && url.pathname==='/api/reconnect') { if(busy)return json(res,409,{error:'Stop the current reply before reconnecting.'});bridge.close();shared.close();return json(res,200,{connected:await checkConnection(true)}); }
-  if(req.method==='GET' && url.pathname==='/api/skills'){const q=url.searchParams.get('q')||'',category=url.searchParams.get('category')||'';if(q.length>200||!['','frontend','backend','animation','video-animation','web-3d'].includes(category))return json(res,400,{error:'Invalid skill search.'});return json(res,200,{status:skillStatus(root),...searchSkills(root,{query:q,category,offset:url.searchParams.get('offset')})});}
+  if(req.method==='GET' && url.pathname==='/api/skills'){const q=url.searchParams.get('q')||'',category=url.searchParams.get('category')||'';if(q.length>200||!['','frontend','backend','animation','video-animation','web-3d','blender'].includes(category))return json(res,400,{error:'Invalid skill search.'});return json(res,200,{status:skillStatus(root),...searchSkills(root,{query:q,category,offset:url.searchParams.get('offset')})});}
   if(req.method==='GET'&&url.pathname==='/api/collaboration')return json(res,200,shared.list());
   if(req.method==='POST'&&['/api/connections','/api/projects','/api/routing'].includes(url.pathname)){
     if(busy)return json(res,409,{error:'Finish the reply before changing connections or projects.'});

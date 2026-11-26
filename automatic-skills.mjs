@@ -1,5 +1,6 @@
 import {loadSkillCatalog,useDevelopmentSkill} from './skill-library.mjs';
 const groups=[
+  {test:/\b(blender|bpy|bmesh|eevee|grease.pencil|geometry.nodes)\b|\.blend\b/i,preferred:[],category:'blender'},
   {test:/\b(remotion|video|videos|caption|captions|lower.thirds|reel|reels|kinetic.typography|motion.graphics)\b/i,preferred:[],category:'video-animation'},
   {test:/\b(three\.?js|threejs|r3f|react.three.fiber|webgl|webgpu|webxr|gltf|3d)\b/i,preferred:[],category:'web-3d'},
   {test:/\bgsap\b/i,preferred:['gsap-core'],category:'animation'},
@@ -48,6 +49,7 @@ export function automaticSkillContext(root,{request='',history=[],maxSkills=2,ma
   if(!matching.length)return {skills:[],context:'',optedOut:false};
   const catalog=loadSkillCatalog(root),words=terms(query),categories=new Set((currentMatches.length?currentMatches:matching).map(g=>g.category));
   const {documents,frequency}=indexed(catalog);
+  if(categories.has('blender')){categories.clear();categories.add('blender');}
   if(categories.has('web-3d')||categories.has('video-animation')){categories.delete('frontend');categories.delete('animation');}
   const preferred=new Map();
   matching.forEach((group,groupIndex)=>group.preferred.forEach((name,i)=>preferred.set(name,Math.max(preferred.get(name)||0,48-i*3-(groupIndex?2:0)))));

@@ -19,7 +19,7 @@ The server listens on loopback only. This is a desktop app, not a static GitHub 
 - Animated faces, expressions, lip sync, wake-word controls and custom themes.
 - Streaming chat, attachment previews, inline generated images, and side-by-side file viewing/editing with format-dependent support.
 - Spotify account/playlist linking and optional music-reactive face animation. Playback capabilities depend on Spotify account/device support.
-- **5,750 development guidance entries:** 508 pinned GitHub skills and 5,242 custom YOGI recipes.
+- **6,000 development guidance entries:** 508 pinned GitHub skills and 5,492 custom YOGI recipes, including 250 Blender workflows. See [BLENDER-SKILLS.md](BLENDER-SKILLS.md).
 - The 5,000 latest additions are a matrix of focused subject/task/delivery recipes: 3,000 video animation and 2,000 3D web animation. They are not 5,000 independent upstream projects or installed rendering engines. See [recipe methodology](ANIMATION-5000.md).
 - Automatic skill matching with bounded context; the newest recipes are stored separately and read on demand.
 
